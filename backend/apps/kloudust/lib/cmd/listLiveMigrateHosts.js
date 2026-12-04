@@ -9,7 +9,7 @@
  */
 
 const roleman = require(`${KLOUD_CONSTANTS.LIBDIR}/roleenforcer.js`);
-const liveMigrateHostHelper = require(`${KLOUD_CONSTANTS.LIBDIR}/cmd/liveMigrateHostHelper.js`);
+const vmRecovery = require(`${KLOUD_CONSTANTS.LIBDIR}/vmRecovery.js`);
 const CMD_CONSTANTS = require(`${KLOUD_CONSTANTS.LIBDIR}/cmd/cmdconstants.js`);
 
 module.exports.exec = async function(params) {
@@ -24,7 +24,7 @@ module.exports.exec = async function(params) {
         return CMD_CONSTANTS.FALSE_RESULT("Missing VM name");
     }
 
-    const results = await liveMigrateHostHelper.getCompatibleHostsForLiveMigration(vm_name_raw);
+    const results = await vmRecovery.getCompatibleHosts(vm_name_raw);
     if (!results.result) {
         params.consoleHandlers.LOGERROR(results.error || "Unable to locate compatible live migration hosts");
         return CMD_CONSTANTS.FALSE_RESULT(results.error || "Unable to locate compatible live migration hosts");

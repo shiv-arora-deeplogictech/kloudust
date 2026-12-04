@@ -1,6 +1,6 @@
 {
 "id": "livemigrate",
-"command": "liveMigrate",
+"command": "vmMigrate",
 "type": "kloudust_cmdline",
 "kloudust_cmdline_params": ["vm_name", "host_to"],
 

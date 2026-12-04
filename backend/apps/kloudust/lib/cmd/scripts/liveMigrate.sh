@@ -110,6 +110,8 @@ if ! remoteSSH "virsh dumpxml --inactive --security-info $DOMAIN > /kloudust/met
     exitFailed "Unable to create VM XML on destination."
 fi
 
+if ! remoteSSH "virsh autostart $DOMAIN"; then echo Warning: Unable to enable autostart for $DOMAIN on $HOSTTO; fi
+
 # Copy firewall scripts on destination
 FIREWALL_SCRIPT=0
 for FW_SCRIPT in /kloudust/system/firewall/fw_${DOMAIN}_*.sh; do

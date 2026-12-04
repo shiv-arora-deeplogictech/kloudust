@@ -245,7 +245,8 @@ if [ "$STORAGE_TYPE" == "cifs" ]; then
     writeCIFSCredentials
     # shortcut: noperm skips client side permission checks as libvirt can't chown on CIFS, any local user on the host
     # can read the VM disks. Upgrade to NFS, or CIFS with unix extensions, if hosts are not dedicated to Kloudust.
-    FSTAB_LINE="//$STORAGE_ADDRESS/$STORAGE_PATH $SHARED cifs credentials=$CIFS_CREDS,vers=3.0,noperm,file_mode=0660,dir_mode=0770,_netdev,nofail 0 0"
+    # nobrl as server byte range locks stop live migration taking over the disk
+    FSTAB_LINE="//$STORAGE_ADDRESS/$STORAGE_PATH $SHARED cifs credentials=$CIFS_CREDS,vers=3.0,noperm,nobrl,hard,file_mode=0660,dir_mode=0770,_netdev,nofail 0 0"
 elif [ "$STORAGE_TYPE" == "iscsi" ]; then
     joinOCFS2Cluster
     loginISCSITarget
@@ -280,6 +281,19 @@ if [ ! -f $SHARED/.kloudust_storage_id ] && ! cat /proc/sys/kernel/random/uuid |
     exitFailed "Unable to write the storage ID."
 fi
 if ! sudo mkdir -p $SHARED/.lockspace; then exitFailed "Unable to create $SHARED/.lockspace."; fi
+# virtlockd needs the server's byte range locks to stop two hosts running the same VM, and libvirtd must not start VMs before
+if [ "$STORAGE_TYPE" == "cifs" ]; then
+    LOCKSPACE_LINE="//$STORAGE_ADDRESS/$STORAGE_PATH/.lockspace $SHARED/.lockspace cifs credentials=$CIFS_CREDS,vers=3.0,noperm,hard,file_mode=0660,dir_mode=0770,_netdev,nofail 0 0"
+    if ! sudo sed -i "\| $SHARED/.lockspace |d" /etc/fstab || ! echo "$LOCKSPACE_LINE" | sudo tee -a /etc/fstab > /dev/null; then
+        exitFailed "Unable to update /etc/fstab."
+    fi
+    if ! sudo mkdir -p /etc/systemd/system/libvirtd.service.d || ! printf "[Unit]\nRequiresMountsFor=$SHARED/.lockspace\n" |
+            sudo tee /etc/systemd/system/libvirtd.service.d/kloudust-lockspace.conf > /dev/null; then
+        exitFailed "Unable to make libvirtd wait for $SHARED/.lockspace."
+    fi
+    sudo systemctl daemon-reload
+    if ! mountpoint -q $SHARED/.lockspace && ! sudo mount $SHARED/.lockspace; then exitFailed "Unable to mount $SHARED/.lockspace."; fi
+fi
 
 
 printf "\n\nPointing the shared Kloudust folders to the shared storage\n"

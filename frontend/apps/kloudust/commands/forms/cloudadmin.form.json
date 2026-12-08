@@ -26,7 +26,7 @@
     "AddHostStorage": "Add shared storage",
     "AddImage": "Add image",
     "DeleteImage": "Delete image",
-    "LiveMigrate": "Live migrate",
+    "LiveMigrate": "VM migrate",
     "CustomCmd": "Admin command"
 },
 
@@ -36,7 +36,7 @@
     "AddHostStorage": "Add shared storage",
     "AddImage": "Add image",
     "DeleteImage": "Delete image",
-    "LiveMigrate": "Live migrate",
+    "LiveMigrate": "VM migrate",
     "CustomCmd": "Admin command"
 },
 
@@ -46,7 +46,7 @@
     "AddHostStorage": "Add shared storage",
     "AddImage": "Add image",
     "DeleteImage": "Delete image",
-    "LiveMigrate": "Live migrate",
+    "LiveMigrate": "VM migrate",
     "CustomCmd": "Admin command"
 },
 
@@ -56,7 +56,7 @@
     "AddHostStorage": "Add shared storage",
     "AddImage": "Add image",
     "DeleteImage": "Delete image",
-    "LiveMigrate": "Live migrate",
+    "LiveMigrate": "VM migrate",
     "CustomCmd": "Admin command"
 }
 }

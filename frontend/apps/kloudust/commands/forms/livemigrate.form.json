@@ -2,58 +2,82 @@
 "id": "livemigrate",
 "command": "vmMigrate",
 "type": "kloudust_cmdline",
-"kloudust_cmdline_params": ["vm_name", "host_to"],
+"kloudust_cmdline_params": ["vm_name", "host_to", "mode"],
 
 "title": "{{{i18n.LiveMigrateTitle}}}",
 
 "i18n": {
     "en": {
-        "LiveMigrateTitle": "Live migrate virtual machines",
+        "LiveMigrateTitle": "Migrate virtual machines",
         "FieldValidationErrorGeneric": "Validation error",
         "LiveMigrateSubmitLabel": "Start migration",
         "LiveMigrateVMName": "Virtual machine name",
         "LiveMigrateHostToName": "Host to migrate to",
-        "LiveMigrateDescription": "Live migrate a virtual machine while it is running to a new host. Complete the required fields and then submit.",
+        "LiveMigrateDescription": "Move a virtual machine to a new host. Live keeps it running, cold shuts it down and starts it again on the new host if it was running. Complete the required fields and then submit.",
         "LiveMigrateNoVMsFound": "No VMs Found",
         "LiveMigrateNoHostsFound": "No Compatible Hosts Found",
         "LiveMigrateSelectVM": "Select a VM",
-        "LiveMigrateSelectHost": "Select a destination host"
+        "LiveMigrateSelectHost": "Select a destination host",
+        "LiveMigrateMode": "Migration type",
+        "LiveMigrateSelectVMAndHost": "Select a VM and host to show migration options",
+        "LiveMigrateBooting": "VM is booting, not available for migration",
+        "LiveMigrateModeLive": "Live (VM is running during migration)",
+        "LiveMigrateModeCold": "Cold (VM is shut down, and migrated)",
+        "LiveMigrateModeColdStopped": "Cold (VM stays stopped during migration)"
     },
     "hi": {
-        "LiveMigrateTitle": "Live migrate virtual machines",
+        "LiveMigrateTitle": "Migrate virtual machines",
         "FieldValidationErrorGeneric": "Validation error",
         "LiveMigrateSubmitLabel": "Start migration",
         "LiveMigrateVMName": "Virtual machine name",
         "LiveMigrateHostToName": "Host to migrate to",
-        "LiveMigrateDescription": "Live migrate a virtual machine while it is running to a new host. Complete the required fields and then submit.",
+        "LiveMigrateDescription": "Move a virtual machine to a new host. Live keeps it running, cold shuts it down and starts it again on the new host if it was running. Complete the required fields and then submit.",
         "LiveMigrateNoVMsFound": "No VMs Found",
         "LiveMigrateNoHostsFound": "No Compatible Hosts Found",
         "LiveMigrateSelectVM": "Select a VM",
-        "LiveMigrateSelectHost": "Select a destination host"
+        "LiveMigrateSelectHost": "Select a destination host",
+        "LiveMigrateMode": "Migration type",
+        "LiveMigrateSelectVMAndHost": "Select a VM and host to show migration options",
+        "LiveMigrateBooting": "VM is booting, not available for migration",
+        "LiveMigrateModeLive": "Live (VM is running during migration)",
+        "LiveMigrateModeCold": "Cold (VM is shut down, and migrated)",
+        "LiveMigrateModeColdStopped": "Cold (VM stays stopped during migration)"
     },
     "ja": {
-        "LiveMigrateTitle": "Live migrate virtual machines",
+        "LiveMigrateTitle": "Migrate virtual machines",
         "FieldValidationErrorGeneric": "Validation error",
         "LiveMigrateSubmitLabel": "Start migration",
         "LiveMigrateVMName": "Virtual machine name",
         "LiveMigrateHostToName": "Host to migrate to",
-        "LiveMigrateDescription": "Live migrate a virtual machine while it is running to a new host. Complete the required fields and then submit.",
+        "LiveMigrateDescription": "Move a virtual machine to a new host. Live keeps it running, cold shuts it down and starts it again on the new host if it was running. Complete the required fields and then submit.",
         "LiveMigrateNoVMsFound": "No VMs Found",
         "LiveMigrateNoHostsFound": "No Compatible Hosts Found",
         "LiveMigrateSelectVM": "Select a VM",
-        "LiveMigrateSelectHost": "Select a destination host"
+        "LiveMigrateSelectHost": "Select a destination host",
+        "LiveMigrateMode": "Migration type",
+        "LiveMigrateSelectVMAndHost": "Select a VM and host to show migration options",
+        "LiveMigrateBooting": "VM is booting, not available for migration",
+        "LiveMigrateModeLive": "Live (VM is running during migration)",
+        "LiveMigrateModeCold": "Cold (VM is shut down, and migrated)",
+        "LiveMigrateModeColdStopped": "Cold (VM stays stopped during migration)"
     },
     "zh": {
-        "LiveMigrateTitle": "Live migrate virtual machines",
+        "LiveMigrateTitle": "Migrate virtual machines",
         "FieldValidationErrorGeneric": "Validation error",
         "LiveMigrateSubmitLabel": "Start migration",
         "LiveMigrateVMName": "Virtual machine name",
         "LiveMigrateHostToName": "Host to migrate to",
-        "LiveMigrateDescription": "Live migrate a virtual machine while it is running to a new host. Complete the required fields and then submit.",
+        "LiveMigrateDescription": "Move a virtual machine to a new host. Live keeps it running, cold shuts it down and starts it again on the new host if it was running. Complete the required fields and then submit.",
         "LiveMigrateNoVMsFound": "No VMs Found",
         "LiveMigrateNoHostsFound": "No Compatible Hosts Found",
         "LiveMigrateSelectVM": "Select a VM",
-        "LiveMigrateSelectHost": "Select a destination host"
+        "LiveMigrateSelectHost": "Select a destination host",
+        "LiveMigrateMode": "Migration type",
+        "LiveMigrateSelectVMAndHost": "Select a VM and host to show migration options",
+        "LiveMigrateBooting": "VM is booting, not available for migration",
+        "LiveMigrateModeLive": "Live (VM is running during migration)",
+        "LiveMigrateModeCold": "Cold (VM is shut down, and migrated)",
+        "LiveMigrateModeColdStopped": "Cold (VM stays stopped during migration)"
     }
 },
 
@@ -64,7 +88,8 @@
     "required_fields": [
     {"id": "vm_name", "multioption": true, "type": "select", "label": "{{{i18n.LiveMigrateVMName}}}", "options":[],
         "value":"{{{APP_CONSTANTS.ENV._vms_form_data.name_raw}}}"},
-    {"id": "host_to", "multioption": true, "type": "select", "label": "{{{i18n.LiveMigrateHostToName}}}", "options":[]}
+    {"id": "host_to", "multioption": true, "type": "select", "label": "{{{i18n.LiveMigrateHostToName}}}", "options":[]},
+    {"id": "mode", "multioption": true, "type": "select", "label": "{{{i18n.LiveMigrateMode}}}", "options":[]}
     ],
 
     "load_javascript": [
@@ -77,6 +102,7 @@
         "hostSelect.options.push({value: '', label: '{{{i18n.LiveMigrateSelectHost}}}'});",
         "const vmResult = await cmdmanager.kdcmd('listVMsForOrgOrProject', [], {}, $$.libsession.get(APP_CONSTANTS.ACTIVE_PROJECT), true);",
         "if (vmResult.result && vmResult.vms?.length) {",
+        "    form._vm_powerstates = Object.fromEntries(vmResult.vms.map(vm => [vm.name_raw, vm.powerstate]));",
         "    for (const vm of vmResult.vms) vmSelect.options.push({value: vm.name_raw, label: `${vm.name_raw} - ${vm.hostname}`});",
         "} else {",
         "    vmSelect.options.push({value: '', label: '{{{i18n.LiveMigrateNoVMsFound}}}'});",
@@ -97,7 +123,18 @@
         "const form = arguments[0], shadowroot = form._form_shadowroot;",
         "const vmSelect = shadowroot.querySelector('select#vm_name');",
         "const hostSelect = shadowroot.querySelector('select#host_to');",
+        "const modeSelect = shadowroot.querySelector('select#mode');",
         "const preselectedVM = form.required_fields[0].value||'';",
+
+        "const loadModes = _ => {",
+        "    modeSelect.innerHTML = '';",
+        "    const powerstate = form._vm_powerstates?.[vmSelect.value];",
+        "    if (powerstate == 'booting') {modeSelect.add(new Option('{{{i18n.LiveMigrateBooting}}}', '')); return;}",
+        "    if (!vmSelect.value || !hostSelect.value) {modeSelect.add(new Option('{{{i18n.LiveMigrateSelectVMAndHost}}}', '')); return;}",
+        "    const stopped = powerstate == 'stopped';",
+        "    if (!stopped) modeSelect.add(new Option('{{{i18n.LiveMigrateModeLive}}}', '--live'));",
+        "    modeSelect.add(new Option(stopped ? '{{{i18n.LiveMigrateModeColdStopped}}}' : '{{{i18n.LiveMigrateModeCold}}}', '--cold'));",
+        "};",
 
         "const loadCompatibleHosts = async vmName => {",
         "    hostSelect.innerHTML = '';",
@@ -110,8 +147,10 @@
         "};",
 
         "if (preselectedVM) vmSelect.value = preselectedVM;",
-        "vmSelect.addEventListener('change', async _ => await loadCompatibleHosts(vmSelect.value));",
+        "vmSelect.addEventListener('change', async _ => {await loadCompatibleHosts(vmSelect.value); loadModes();});",
+        "hostSelect.addEventListener('change', loadModes);",
         "if (vmSelect.value) await loadCompatibleHosts(vmSelect.value);",
+        "loadModes();",
         "return true;"
     ],
 

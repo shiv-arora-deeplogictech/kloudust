@@ -1,0 +1,62 @@
+{
+"id": "pdnsdeleterecord",
+"command": "managePDNS",
+"type": "kloudust_cmdline",
+"kloudust_cmdline_params": ["vm_name", "operation", "zone", "name", "type"],
+
+"title": "{{{i18n.PDNSDeleteRecordTitle}}}",
+
+"i18n": {
+    "en": {
+        "PDNSDeleteRecordTitle": "Delete DNS Record",
+        "PDNSDeleteRecordDescription": "Delete this record, with all its values, from the zone.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name",
+        "PDNSType": "Type",
+        "PDNSDeleteRecordSubmitLabel": "Delete"
+    },
+    "hi": {
+        "PDNSDeleteRecordTitle": "Delete DNS Record",
+        "PDNSDeleteRecordDescription": "Delete this record, with all its values, from the zone.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name",
+        "PDNSType": "Type",
+        "PDNSDeleteRecordSubmitLabel": "Delete"
+    },
+    "ja": {
+        "PDNSDeleteRecordTitle": "Delete DNS Record",
+        "PDNSDeleteRecordDescription": "Delete this record, with all its values, from the zone.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name",
+        "PDNSType": "Type",
+        "PDNSDeleteRecordSubmitLabel": "Delete"
+    },
+    "zh": {
+        "PDNSDeleteRecordTitle": "Delete DNS Record",
+        "PDNSDeleteRecordDescription": "Delete this record, with all its values, from the zone.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name",
+        "PDNSType": "Type",
+        "PDNSDeleteRecordSubmitLabel": "Delete"
+    }
+},
+
+"form": {
+    "description": "{{{i18n.PDNSDeleteRecordDescription}}}",
+
+    "required_label": "{{{i18n.Required}}}",
+    "required_fields": [
+    {"id": "vm_name", "type": "hidden", "value": "{{{APP_CONSTANTS.ENV._vms_form_data.name_raw}}}"},
+    {"id": "operation", "type": "hidden", "value": "deleterecord"},
+    {"id": "zone", "type": "text", "placeholder": "{{{i18n.PDNSZone}}}", "required": true, "readonly": "true",
+        "value": "{{{APP_CONSTANTS.ENV._pdnsrecords_form_data.zone}}}"},
+    {"id": "name", "type": "text", "placeholder": "{{{i18n.PDNSName}}}", "required": true, "readonly": "true",
+        "value": "{{{APP_CONSTANTS.ENV._pdnsrecords_form_data.name}}}"},
+    {"id": "type", "type": "text", "placeholder": "{{{i18n.PDNSType}}}", "required": true, "readonly": "true",
+        "value": "{{{APP_CONSTANTS.ENV._pdnsrecords_form_data.type}}}"}
+    ],
+
+    "submitlabel": "{{{i18n.PDNSDeleteRecordSubmitLabel}}}"
+}
+
+}

@@ -1,0 +1,60 @@
+{
+"id": "pdnsaddzone",
+"command": "managePDNS",
+"type": "kloudust_cmdline",
+"kloudust_cmdline_params": ["vm_name", "operation", "zone", "nameservers"],
+
+"title": "{{{i18n.PDNSAddZoneTitle}}}",
+
+"i18n": {
+    "en": {
+        "PDNSAddZoneTitle": "Add DNS Zone",
+        "PDNSAddZoneDescription": "Add a zone to this DNS server. The first nameserver becomes the primary nameserver in the zone's SOA record.",
+        "PDNSZone": "Zone, for example example.com",
+        "PDNSNameservers": "Nameserver hostnames, comma separated, for example ns1.example.com, ns2.example.com",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSAddZoneSubmitLabel": "Add"
+    },
+    "hi": {
+        "PDNSAddZoneTitle": "Add DNS Zone",
+        "PDNSAddZoneDescription": "Add a zone to this DNS server. The first nameserver becomes the primary nameserver in the zone's SOA record.",
+        "PDNSZone": "Zone, for example example.com",
+        "PDNSNameservers": "Nameserver hostnames, comma separated, for example ns1.example.com, ns2.example.com",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSAddZoneSubmitLabel": "Add"
+    },
+    "ja": {
+        "PDNSAddZoneTitle": "Add DNS Zone",
+        "PDNSAddZoneDescription": "Add a zone to this DNS server. The first nameserver becomes the primary nameserver in the zone's SOA record.",
+        "PDNSZone": "Zone, for example example.com",
+        "PDNSNameservers": "Nameserver hostnames, comma separated, for example ns1.example.com, ns2.example.com",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSAddZoneSubmitLabel": "Add"
+    },
+    "zh": {
+        "PDNSAddZoneTitle": "Add DNS Zone",
+        "PDNSAddZoneDescription": "Add a zone to this DNS server. The first nameserver becomes the primary nameserver in the zone's SOA record.",
+        "PDNSZone": "Zone, for example example.com",
+        "PDNSNameservers": "Nameserver hostnames, comma separated, for example ns1.example.com, ns2.example.com",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSAddZoneSubmitLabel": "Add"
+    }
+},
+
+"form": {
+    "description": "{{{i18n.PDNSAddZoneDescription}}}",
+
+    "required_label": "{{{i18n.Required}}}",
+    "required_fields": [
+    {"id": "vm_name", "type": "hidden", "value": "{{{APP_CONSTANTS.ENV._vms_form_data.name_raw}}}"},
+    {"id": "operation", "type": "hidden", "value": "addzone"},
+    {"id": "zone", "type": "text", "placeholder": "{{{i18n.PDNSZone}}}", "required": true,
+        "pattern": "\\s*[A-Za-z0-9_.\\-]+\\s*", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "nameservers", "type": "text", "placeholder": "{{{i18n.PDNSNameservers}}}", "required": true,
+        "pattern": "[A-Za-z0-9_.,\\s\\-]+", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"}
+    ],
+
+    "submitlabel": "{{{i18n.PDNSAddZoneSubmitLabel}}}"
+}
+
+}

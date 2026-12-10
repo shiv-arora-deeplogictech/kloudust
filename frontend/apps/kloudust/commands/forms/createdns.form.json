@@ -1,0 +1,155 @@
+{
+"id": "createdns",
+"command": "createVM",
+"type": "kloudust_cmdline",
+"kloudust_cmdline_params": ["vm_name", "vm_description", "cores", "memory", "disk", "vnet", "creation_image_name",
+    "cloudinit_data", "force_overwrite", "maxcores", "maxmemory", "additional_params", "vmtype", "no_qemu_agent"],
+
+"title": "{{{i18n.VMCreateTitle}}}",
+
+"i18n": {
+    "en": {
+        "VMCreateTitle": "Create DNS Server",
+        "VMCreateDescription": "Add a DNS server running PowerDNS 5.1 in Docker. Only Ubuntu images are listed.",
+        "VMName": "DNS server name",
+        "VMAdministrator": "VM admin user name",
+        "VMAdministratorPassword": "VM admin password",
+        "VMImage": "VM image",
+        "VMSize": "Size",
+        "VMSize1": "1 CPU, 1 GB RAM, 30 GB disk",
+        "VMSize2": "1 CPU, 2 GB RAM, 60 GB disk",
+        "VMSize3": "2 CPU, 4 GB RAM, 120 GB disk",
+        "FieldValidationErrorGeneric": "Validation error",
+        "CreateVMSubmitLabel": "Create",
+        "VMAdvanced": "Advanced"
+    },
+    "hi": {
+        "VMCreateTitle": "Create DNS Server",
+        "VMCreateDescription": "Add a DNS server running PowerDNS 5.1 in Docker. Only Ubuntu images are listed.",
+        "VMName": "DNS server name",
+        "VMAdministrator": "VM admin user name",
+        "VMAdministratorPassword": "VM admin password",
+        "VMImage": "VM image",
+        "VMSize": "Size",
+        "VMSize1": "1 CPU, 1 GB RAM, 30 GB disk",
+        "VMSize2": "1 CPU, 2 GB RAM, 60 GB disk",
+        "VMSize3": "2 CPU, 4 GB RAM, 120 GB disk",
+        "FieldValidationErrorGeneric": "Validation error",
+        "CreateVMSubmitLabel": "Create",
+        "VMAdvanced": "Advanced"
+    },
+    "ja": {
+        "VMCreateTitle": "Create DNS Server",
+        "VMCreateDescription": "Add a DNS server running PowerDNS 5.1 in Docker. Only Ubuntu images are listed.",
+        "VMName": "DNS server name",
+        "VMAdministrator": "VM admin user name",
+        "VMAdministratorPassword": "VM admin password",
+        "VMImage": "VM image",
+        "VMSize": "Size",
+        "VMSize1": "1 CPU, 1 GB RAM, 30 GB disk",
+        "VMSize2": "1 CPU, 2 GB RAM, 60 GB disk",
+        "VMSize3": "2 CPU, 4 GB RAM, 120 GB disk",
+        "FieldValidationErrorGeneric": "Validation error",
+        "CreateVMSubmitLabel": "Create",
+        "VMAdvanced": "Advanced"
+    },
+    "zh": {
+        "VMCreateTitle": "Create DNS Server",
+        "VMCreateDescription": "Add a DNS server running PowerDNS 5.1 in Docker. Only Ubuntu images are listed.",
+        "VMName": "DNS server name",
+        "VMAdministrator": "VM admin user name",
+        "VMAdministratorPassword": "VM admin password",
+        "VMImage": "VM image",
+        "VMSize": "Size",
+        "VMSize1": "1 CPU, 1 GB RAM, 30 GB disk",
+        "VMSize2": "1 CPU, 2 GB RAM, 60 GB disk",
+        "VMSize3": "2 CPU, 4 GB RAM, 120 GB disk",
+        "FieldValidationErrorGeneric": "Validation error",
+        "CreateVMSubmitLabel": "Create",
+        "VMAdvanced": "Advanced"
+    }
+},
+
+"form": {
+    "description": "{{{i18n.VMCreateDescription}}}",
+
+    "required_label": "{{{i18n.Required}}}",
+    "required_fields": [
+    {"id": "vm_name", "type": "text", "placeholder": "{{{i18n.VMName}}}", "required": true,
+        "pattern":"\\s*[A-Za-z0-9]+\\s*", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "adminid", "type": "text", "placeholder": "{{{i18n.VMAdministrator}}}", "required": true,
+        "pattern":"\\s*[A-Za-z0-9]+\\s*", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "adminpass", "type": "password", "placeholder": "{{{i18n.VMAdministratorPassword}}}", "required": true,
+        "pattern":"[^\\s'\"$`\\\\%,\\{\\}\\[\\]]+", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "vm_description", "type": "hidden", "value": "DNS server"},
+    {"id": "vnet", "type": "hidden", "value": ""},
+    {"id": "vmtype", "type": "hidden", "value": "dns"},
+    {"id": "cloudinit_data", "type": "hidden", "value": ""},
+    {"id": "force_overwrite", "type": "hidden", "value": "false"},
+    {"id": "maxcores", "type": "hidden", "value": ""},
+    {"id": "maxmemory", "type": "hidden", "value": ""},
+    {"id": "additional_params", "type": "hidden", "value": ""},
+    {"id": "no_qemu_agent", "type": "hidden", "value": "false"},
+    {"id": "creation_image_name", "multioption": true, "type": "select", "label": "{{{i18n.VMImage}}}",
+        "options":[]}
+    ],
+
+    "optional_label": "{{{i18n.VMAdvanced}}}",
+    "optional_fields": [
+    {"id": "size", "multioption": true, "type": "select", "label": "{{{i18n.VMSize}}}", "options": [
+        {"value": "1:1024:30", "label": "{{{i18n.VMSize1}}}"},
+        {"value": "1:2048:60", "label": "{{{i18n.VMSize2}}}"},
+        {"value": "2:4096:120", "label": "{{{i18n.VMSize3}}}"}]}
+    ],
+
+    "load_javascript": [
+        "const { cmdmanager } = await import(`${APP_CONSTANTS.LIB_PATH}/cmdmanager.mjs`);",
+        "const form = arguments[0]||{};",
+        "const vmResult = await cmdmanager.kdcmd('listVMImages', [], {}, undefined, true);",
+        "const creationImageNameObject = form.required_fields[form.required_fields.length-1];",
+        "if (vmResult.result) for (const vm of vmResult.resources) if (/ubuntu/i.test(vm.name+' '+vm.description))",
+        "   creationImageNameObject.options.push({value: vm.name, label: vm.description});",
+        "return form;"
+    ],
+
+    "submitlabel": "{{{i18n.CreateVMSubmitLabel}}}",
+
+    "submit_javascript": [
+        "const retObject = arguments[0]||{};",
+        "[retObject.cores, retObject.memory, retObject.disk] = retObject.size.split(':');",
+        "const script = [",
+        "    '#!/bin/bash',",
+        "    'set -e',",
+        "    'export DEBIAN_FRONTEND=noninteractive',",
+        "    'sed -i \"s/^#*DNSStubListener=.*/DNSStubListener=no/\" /etc/systemd/resolved.conf',",
+        "    'ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf',",
+        "    'systemctl restart systemd-resolved',",
+        "    'apt-get update',",
+        "    'apt-get install -y docker.io openssl',",
+        "    'systemctl enable --now docker',",
+        "    'IMAGE=powerdns/pdns-auth-51:5.1.5',",
+        "    'docker pull $IMAGE',",
+        "    '[ -s /root/pdns_api_key ] || (umask 077; openssl rand -hex 32 > /root/pdns_api_key)',",
+        "    'CONF=/etc/powerdns/kd.conf',",
+        "    'mkdir -p /etc/powerdns',",
+        "    'install -m 640 -o root -g 953 /dev/null $CONF',",
+        "    'echo setuid=pdns >> $CONF',",
+        "    'echo setgid=pdns >> $CONF',",
+        "    'echo launch=gsqlite3 >> $CONF',",
+        "    'echo gsqlite3-database=/var/lib/powerdns/pdns.sqlite3 >> $CONF',",
+        "    'echo api=yes >> $CONF',",
+        "    'echo api-key=$(cat /root/pdns_api_key) >> $CONF',",
+        "    'echo webserver=yes >> $CONF',",
+        "    'echo webserver-address=127.0.0.1 >> $CONF',",
+        "    'echo webserver-port=8081 >> $CONF',",
+        "    'docker rm -f pdns || true',",
+        "    'docker run -d --name pdns --network host --restart unless-stopped --user root -v pdns_data:/var/lib/powerdns -v $CONF:/etc/powerdns/pdns.d/kd.conf:ro $IMAGE',",
+        "    ''",
+        "].join('\\n');",
+        "const r = retObject;",
+        "retObject.cloudinit_data = `{system_info: {default_user: {name: ${r.adminid}, home: /home/${r.adminid}, sudo: 'ALL=(ALL) NOPASSWD:ALL'}}, password: ${r.adminpass}, chpasswd: {expire: false}, hostname: ${r.vm_name}, ssh_pwauth: true, package_upgrade: true, packages: [net-tools, qemu-guest-agent], write_files: [{path: /root/kd-pdns.sh, permissions: '0700', encoding: b64, content: ${btoa(script)}}], runcmd: [[bash, -lc, 'systemctl start qemu-guest-agent'], [bash, /root/kd-pdns.sh]]}`;",
+        "return true;"
+    ]
+}
+
+}

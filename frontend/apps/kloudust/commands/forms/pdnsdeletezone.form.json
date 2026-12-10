@@ -1,0 +1,50 @@
+{
+"id": "pdnsdeletezone",
+"command": "managePDNS",
+"type": "kloudust_cmdline",
+"kloudust_cmdline_params": ["vm_name", "operation", "zone"],
+
+"title": "{{{i18n.PDNSDeleteZoneTitle}}}",
+
+"i18n": {
+    "en": {
+        "PDNSDeleteZoneTitle": "Delete DNS Zone",
+        "PDNSDeleteZoneDescription": "Delete this zone and all its records from the DNS server.",
+        "PDNSZone": "Zone",
+        "PDNSDeleteZoneSubmitLabel": "Delete"
+    },
+    "hi": {
+        "PDNSDeleteZoneTitle": "Delete DNS Zone",
+        "PDNSDeleteZoneDescription": "Delete this zone and all its records from the DNS server.",
+        "PDNSZone": "Zone",
+        "PDNSDeleteZoneSubmitLabel": "Delete"
+    },
+    "ja": {
+        "PDNSDeleteZoneTitle": "Delete DNS Zone",
+        "PDNSDeleteZoneDescription": "Delete this zone and all its records from the DNS server.",
+        "PDNSZone": "Zone",
+        "PDNSDeleteZoneSubmitLabel": "Delete"
+    },
+    "zh": {
+        "PDNSDeleteZoneTitle": "Delete DNS Zone",
+        "PDNSDeleteZoneDescription": "Delete this zone and all its records from the DNS server.",
+        "PDNSZone": "Zone",
+        "PDNSDeleteZoneSubmitLabel": "Delete"
+    }
+},
+
+"form": {
+    "description": "{{{i18n.PDNSDeleteZoneDescription}}}",
+
+    "required_label": "{{{i18n.Required}}}",
+    "required_fields": [
+    {"id": "vm_name", "type": "hidden", "value": "{{{APP_CONSTANTS.ENV._vms_form_data.name_raw}}}"},
+    {"id": "operation", "type": "hidden", "value": "deletezone"},
+    {"id": "zone", "type": "text", "placeholder": "{{{i18n.PDNSZone}}}", "required": true, "readonly": "true",
+        "value": "{{{APP_CONSTANTS.ENV._pdnszones_form_data.name}}}"}
+    ],
+
+    "submitlabel": "{{{i18n.PDNSDeleteZoneSubmitLabel}}}"
+}
+
+}

@@ -29,6 +29,9 @@
     "VMSSnapshot": "Snapshot",
     "VMSConsole": "Console",
     "VMSGetStatus": "Get Status",
+    "VMSDNSZones": "DNS zones",
+    "VMSDNSRecords": "DNS records",
+    "VMSDNSAddZone": "Add zone",
     "VMSPowerState_booting": "Booting",
     "VMSPowerState_running": "Running",
     "VMSPowerState_stopped": "Stopped",
@@ -60,6 +63,9 @@
     "VMSSnapshot": "Snapshot",
     "VMSConsole": "Console",
     "VMSGetStatus": "Get Status",
+    "VMSDNSZones": "DNS zones",
+    "VMSDNSRecords": "DNS records",
+    "VMSDNSAddZone": "Add zone",
     "VMSPowerState_booting": "Booting",
     "VMSPowerState_running": "Running",
     "VMSPowerState_stopped": "Stopped",
@@ -91,6 +97,9 @@
     "VMSSnapshot": "Snapshot",
     "VMSConsole": "Console",
     "VMSGetStatus": "Get Status",
+    "VMSDNSZones": "DNS zones",
+    "VMSDNSRecords": "DNS records",
+    "VMSDNSAddZone": "Add zone",
     "VMSPowerState_booting": "Booting",
     "VMSPowerState_running": "Running",
     "VMSPowerState_stopped": "Stopped",
@@ -122,6 +131,9 @@
     "VMSSnapshot": "Snapshot",
     "VMSConsole": "Console",
     "VMSGetStatus": "Get Status",
+    "VMSDNSZones": "DNS zones",
+    "VMSDNSRecords": "DNS records",
+    "VMSDNSAddZone": "Add zone",
     "VMSPowerState_booting": "Booting",
     "VMSPowerState_running": "Running",
     "VMSPowerState_stopped": "Stopped",
@@ -147,7 +159,13 @@
     }
     },
 
-    "servicepopups": {},
+    "servicepopups": {
+        "dns": {"rolelist": {"*": [
+            {"id": "pdnszones", "label": "{{{i18n.VMSDNSZones}}}", "logo": "img/pdnszones.svg"},
+            {"id": "pdnsrecords", "label": "{{{i18n.VMSDNSRecords}}}", "logo": "img/pdnsrecords.svg"},
+            {"id": "pdnsaddzone", "label": "{{{i18n.VMSDNSAddZone}}}", "logo": "img/plus.svg"}
+        ]}}
+    },
 
     "style": "div#tablebottombar{display: none;}",
 

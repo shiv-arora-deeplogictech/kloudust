@@ -1,0 +1,98 @@
+{
+"id": "pdnssetrecord",
+"command": "managePDNS",
+"type": "kloudust_cmdline",
+"kloudust_cmdline_params": ["vm_name", "operation", "zone", "name", "type", "ttl", "values"],
+
+"title": "{{{i18n.PDNSSetRecordTitle}}}",
+
+"i18n": {
+    "en": {
+        "PDNSSetRecordTitle": "DNS Record",
+        "PDNSSetRecordDescription": "Add a record, or replace an existing one. All the values for this name and type are replaced with the ones given here.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name, @ for the zone itself, for example www",
+        "PDNSType": "Type",
+        "PDNSTTL": "TTL in seconds, 60 to 86400",
+        "PDNSValues": "Values, one per line, for example 1.2.3.4 or for MX 10 mail.example.com.",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSSetRecordSubmitLabel": "Save"
+    },
+    "hi": {
+        "PDNSSetRecordTitle": "DNS Record",
+        "PDNSSetRecordDescription": "Add a record, or replace an existing one. All the values for this name and type are replaced with the ones given here.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name, @ for the zone itself, for example www",
+        "PDNSType": "Type",
+        "PDNSTTL": "TTL in seconds, 60 to 86400",
+        "PDNSValues": "Values, one per line, for example 1.2.3.4 or for MX 10 mail.example.com.",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSSetRecordSubmitLabel": "Save"
+    },
+    "ja": {
+        "PDNSSetRecordTitle": "DNS Record",
+        "PDNSSetRecordDescription": "Add a record, or replace an existing one. All the values for this name and type are replaced with the ones given here.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name, @ for the zone itself, for example www",
+        "PDNSType": "Type",
+        "PDNSTTL": "TTL in seconds, 60 to 86400",
+        "PDNSValues": "Values, one per line, for example 1.2.3.4 or for MX 10 mail.example.com.",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSSetRecordSubmitLabel": "Save"
+    },
+    "zh": {
+        "PDNSSetRecordTitle": "DNS Record",
+        "PDNSSetRecordDescription": "Add a record, or replace an existing one. All the values for this name and type are replaced with the ones given here.",
+        "PDNSZone": "Zone",
+        "PDNSName": "Name, @ for the zone itself, for example www",
+        "PDNSType": "Type",
+        "PDNSTTL": "TTL in seconds, 60 to 86400",
+        "PDNSValues": "Values, one per line, for example 1.2.3.4 or for MX 10 mail.example.com.",
+        "FieldValidationErrorGeneric": "Validation error",
+        "PDNSSetRecordSubmitLabel": "Save"
+    }
+},
+
+"form": {
+    "description": "{{{i18n.PDNSSetRecordDescription}}}",
+
+    "required_label": "{{{i18n.Required}}}",
+    "required_fields": [
+    {"id": "vm_name", "type": "hidden", "value": "{{{APP_CONSTANTS.ENV._vms_form_data.name_raw}}}"},
+    {"id": "operation", "type": "hidden", "value": "setrecord"},
+    {"id": "zone", "type": "text", "placeholder": "{{{i18n.PDNSZone}}}", "required": true, "readonly": "true"},
+    {"id": "name", "type": "text", "placeholder": "{{{i18n.PDNSName}}}", "required": true,
+        "pattern": "\\s*[A-Za-z0-9_.*@\\-]+\\s*", "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "type", "multioption": true, "type": "select", "label": "{{{i18n.PDNSType}}}", "options": [
+        {"value": "A", "label": "A"}, {"value": "AAAA", "label": "AAAA"}, {"value": "CNAME", "label": "CNAME"},
+        {"value": "MX", "label": "MX"}, {"value": "TXT", "label": "TXT"}, {"value": "NS", "label": "NS"},
+        {"value": "SRV", "label": "SRV"}, {"value": "CAA", "label": "CAA"}, {"value": "PTR", "label": "PTR"}]},
+    {"id": "ttl", "type": "number", "placeholder": "{{{i18n.PDNSTTL}}}", "required": true, "min": 60, "max": 86400, "value": "3600",
+        "validation_error": "{{{i18n.FieldValidationErrorGeneric}}}"},
+    {"id": "values", "inputtype": "textarea", "type": "text", "placeholder": "{{{i18n.PDNSValues}}}", "required": true}
+    ],
+
+    "load_javascript": [
+        "const form = arguments[0]||{}, record = APP_CONSTANTS.ENV._pdnsrecords_form_data, field = id => form.required_fields.find(f => f.id == id);",
+        "field('zone').value = record ? record.zone : APP_CONSTANTS.ENV._pdnszones_form_data?.name;",
+        "if (record) { field('name').value = record.name; field('ttl').value = record.ttl; }",
+        "return form;"
+    ],
+
+    "rendered_javascript": [
+        "const record = APP_CONSTANTS.ENV._pdnsrecords_form_data, root = arguments[0]._form_shadowroot;",
+        "if (record) { root.querySelector('#type').value = record.type; root.querySelector('#values').value = record.values.join('\\n'); }",
+        "return true;"
+    ],
+
+    "submitlabel": "{{{i18n.PDNSSetRecordSubmitLabel}}}",
+
+    "submit_javascript": [
+        "const retObject = arguments[0]||{};",
+        "const values = retObject.values.split('\\n').map(value => value.trim()).filter(value => value);",
+        "retObject.values = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(values))));",
+        "return true;"
+    ]
+}
+
+}
